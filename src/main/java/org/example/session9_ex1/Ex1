@@ -1,0 +1,15 @@
+Phân tích logic: Tại sao Giỏ hàng lại "Mất trí nhớ"?
+Cái bẫy ở đây chính là sự kết hợp giữa HttpServletRequest và lệnh redirect.
+
+Vòng đời của HttpServletRequest quá ngắn: Nó chỉ tồn tại trong đúng 1 chu kỳ request-response
+(từ lúc client gửi yêu cầu đến khi server trả về kết quả).
+
+Bản chất của redirect: Khi bạn return "redirect:/checkout";, server thực chất đang báo với trình duyệt là:
+"Ê, lấy HTTP Status 302 và đường dẫn này, tự động gửi một cái HTTP GET request mới toanh sang /checkout đi".
+
+Hậu quả: Cái request cũ ở hàm /add-to-cart (nơi chứa cart mà Fresher Dev vừa setAttribute) đã bị server
+"tiêu hủy" ngay sau khi báo lệnh redirect. Khi trình duyệt gửi request mới sang /checkout, đó là một request
+trắng tinh. Đương nhiên lúc getAttribute("myCart") nó sẽ trả về null.
+
+=> Kết luận: Lỗi này do người viết chưa hiểu rõ cơ chế sống của Request. Dùng Request để lưu dữ liệu xuyên
+qua các trang khác nhau (thông qua redirect) là sai mục đích.

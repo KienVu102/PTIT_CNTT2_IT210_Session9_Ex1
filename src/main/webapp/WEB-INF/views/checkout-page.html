@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; line-height: 1.6; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .status { padding: 15px; background-color: #f8f9fa; border-left: 5px solid #28a745; margin-bottom: 20px; }
+        .btn { display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Giỏ hàng của bạn</h1>
+
+    <div class="status">
+        <strong>Thông báo:</strong> <span th:text="${message}">Tin nhắn mặc định nếu test file tĩnh</span>
+    </div>
+
+    <a href="#" class="btn">Tiếp tục mua sắm</a>
+    <a href="#" class="btn" style="background: #dc3545;">Xác nhận thanh toán</a>
+</div>
+</body>
+</html>
